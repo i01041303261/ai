@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI Crew Hub — 4인 AI 역할 분담 작업방</title>
+  <meta name="description" content="클로버 · ChatGPT · Claude · Codex 4명의 AI에게 일을 나눠 맡기고, 작업 카드·프롬프트·결과까지 한 곳에서 관리하는 무료 웹 앱(PWA). 초대 링크로 작업방을 그대로 공유하고, 오프라인에서도 쓸 수 있어요.">
+  <meta name="keywords" content="AI Crew Hub, AI 역할 분담, AI 작업방, 클로버, ChatGPT, Claude, Codex, 프롬프트 관리, 칸반 보드, PWA, 크롬 앱">
+  <meta name="author" content="이태석">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#060a13">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="canonical" href="https://i01041303261.github.io/ai/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Crew Hub">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="AI Crew Hub — 4인 AI 역할 분담 작업방">
+  <meta property="og:description" content="클로버 · ChatGPT · Claude · Codex 4명의 AI에게 일을 나눠 맡기고, 작업 카드·프롬프트·결과까지 한 곳에서. 초대 링크로 작업방을 그대로 공유하는 무료 PWA.">
+  <meta property="og:url" content="https://i01041303261.github.io/ai/">
+  <meta property="og:image" content="https://i01041303261.github.io/ai/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Crew Hub — 4인 AI 역할 분담 작업방">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Crew Hub — 4인 AI 역할 분담 작업방">
+  <meta name="twitter:description" content="클로버 · ChatGPT · Claude · Codex 4명에게 일을 나눠 맡기고, 프롬프트·결과·진행률을 한 곳에서 관리하는 무료 PWA.">
+  <meta name="twitter:image" content="https://i01041303261.github.io/ai/og-image.png">
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.json">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AI Crew Hub">
+  <meta name="application-name" content="AI Crew Hub">
+
+  <!-- GSC_VERIFY -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Crew Hub",
+    "alternateName": "AI 크루 허브 — 4인 AI 역할 분담 작업방",
+    "url": "https://i01041303261.github.io/ai/",
+    "description": "클로버 · ChatGPT · Claude · Codex 4명의 AI에게 일을 나눠 맡기고, 작업 카드·프롬프트·결과·진행률을 한 곳에서 관리하는 무료 PWA. 초대 링크로 작업방을 그대로 공유할 수 있다.",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Any (웹 · Android · iOS · Windows · macOS)",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "image": "https://i01041303261.github.io/ai/icons/icon-512.png",
+    "author": { "@type": "Person", "name": "이태석" }
+  }
+  </script>
+  <script>
+    /* 저장된 테마를 첫 페인트 전에 적용해 깜빡임을 막아요 */
+    try { var __s = JSON.parse(localStorage.getItem('ai-crew-hub:v1')); if (__s && __s.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg-scene" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="grid-veil"></span>
+  </div>
+
+  <!-- ───────────── Top bar ───────────── -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="작업방 목록 열기" aria-expanded="false"></button>
+        <a class="brand" href="./" aria-label="AI Crew Hub 홈">
+          <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <strong>AI Crew Hub</strong>
+            <small>4인 AI 역할 분담 작업방</small>
+          </span>
+        </a>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-ghost btn-install" id="installBtn" type="button" hidden></button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="라이트/다크 테마 전환" title="테마 전환"></button>
+        <button class="btn btn-primary btn-invite" id="inviteBtn" type="button"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- ───────────── Sidebar ───────────── -->
+    <aside class="sidebar" id="sidebar" aria-label="프로젝트 방 목록">
+      <div class="sidebar-head">
+        <div>
+          <span class="eyebrow">WORKSPACES</span>
+          <h2>프로젝트 방</h2>
+        </div>
+        <button class="btn btn-soft btn-small" id="newRoomBtn" type="button"></button>
+      </div>
+      <nav class="room-list" id="roomList"></nav>
+      <div class="sidebar-foot">
+        <button class="btn btn-ghost btn-small" id="exportBtn" type="button"></button>
+        <button class="btn btn-ghost btn-small" id="importBtn" type="button"></button>
+        <input type="file" id="importInput" accept="application/json,.json" hidden>
+      </div>
+      <p class="sidebar-note">모든 데이터는 이 브라우저에만 저장돼요. 초대 링크로 다른 기기와 그대로 공유할 수 있어요.</p>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ───────────── Main ───────────── -->
+    <main class="main">
+      <!-- Hero / room header + goal builder -->
+      <section class="panel hero" aria-labelledby="heroHeading">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-head">
+          <div class="hero-title-block">
+            <span class="eyebrow" id="heroEyebrow">PROJECT ROOM</span>
+            <h1 id="heroHeading" class="hero-title">AI Crew Hub</h1>
+            <p class="hero-goal" id="heroGoal">한 줄 목표를 적고 <b>4명한테 자동 분담</b>을 누르면 역할별 작업 카드가 바로 만들어져요.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-ghost btn-small" id="renameRoomBtn" type="button"></button>
+            <button class="btn btn-danger-ghost btn-small" id="deleteRoomBtn" type="button"></button>
+          </div>
+        </div>
+
+        <div class="goal-builder">
+          <label class="goal-label" for="goalInput"><span class="spark-dot" aria-hidden="true"></span>목표 한 줄</label>
+          <div class="goal-row">
+            <div class="goal-field">
+              <input id="goalInput" type="text" autocomplete="off" maxlength="200" placeholder="예: Card_RPG에 새 보스와 밸런스 패치를 추가하고 배포하기">
+            </div>
+            <button class="btn btn-primary btn-assign" id="autoAssignBtn" type="button"></button>
+          </div>
+          <div class="preset-row" id="presetRow" aria-label="빠른 프리셋 예시">
+            <span class="preset-label">빠른 프리셋</span>
+            <button class="chip" type="button" data-preset="feature">🎮 새 게임 기능 추가</button>
+            <button class="chip" type="button" data-preset="redesign">🎨 웹 앱 리디자인</button>
+            <button class="chip" type="button" data-preset="docs">📚 공략·자료 정리</button>
+            <button class="chip" type="button" data-preset="bug">🐞 버그 해결</button>
+          </div>
+          <details class="goal-more">
+            <summary>맥락 · 출력 형식 추가 (선택)</summary>
+            <div class="goal-more-grid">
+              <label class="field">
+                <span>맥락 <em>기술 스택 · 대상 · 참고 자료</em></span>
+                <input id="contextInput" type="text" autocomplete="off" maxlength="400" placeholder="예: 정적 HTML/JS 웹 게임 · 모바일 대응 · v5 세이브 호환 필요">
+              </label>
+              <label class="field">
+                <span>출력 형식 <em>AI가 답할 모양</em></span>
+                <input id="formatInput" type="text" autocomplete="off" maxlength="300" placeholder="예: 마크다운 정리 + 붙여넣으면 바로 쓰는 코드 블록">
+              </label>
+            </div>
+          </details>
+        </div>
+
+        <div class="progress-block" aria-label="작업 진행률">
+          <div class="progress-top">
+            <div class="progress-stats" id="progressStats"></div>
+            <div class="progress-num" id="progressNum">0%</div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-meta" id="progressMeta"></div>
+        </div>
+      </section>
+
+      <!-- Crew strip -->
+      <section class="panel crew-panel" aria-labelledby="crewHeading">
+        <div class="crew-head">
+          <div class="crew-title">
+            <span class="eyebrow">AI CREW</span>
+            <h2 id="crewHeading">참여 AI <span class="count-pill" id="crewCount">4</span></h2>
+          </div>
+          <button class="btn btn-soft btn-small" id="manageAisBtn" type="button"></button>
+        </div>
+        <div class="crew-strip" id="crewStrip"></div>
+      </section>
+
+      <!-- Workspace toolbar + views -->
+      <section class="workspace" aria-label="작업 보드">
+        <div class="toolbar">
+          <div class="view-tabs" role="tablist" aria-label="보기 전환">
+            <button class="view-tab" role="tab" type="button" data-view="kanban" aria-selected="true"></button>
+            <button class="view-tab" role="tab" type="button" data-view="byai" aria-selected="false"></button>
+            <button class="view-tab" role="tab" type="button" data-view="report" aria-selected="false"></button>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-soft btn-small" id="addCardBtn" type="button"></button>
+            <button class="btn btn-soft btn-small" id="copyAllBtn" type="button"></button>
+          </div>
+        </div>
+
+        <div class="view" id="viewKanban" role="tabpanel" aria-label="칸반 보드"></div>
+        <div class="view" id="viewByAi" role="tabpanel" aria-label="AI별 카드" hidden></div>
+        <div class="view" id="viewReport" role="tabpanel" aria-label="전체 결과 통합" hidden></div>
+      </section>
+
+      <footer class="app-foot">
+        <span>AI Crew Hub</span> · 브라우저에 자동 저장 · 오프라인 사용 가능 · <span id="roomUpdatedLabel"></span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ───────────── Card detail modal ───────────── -->
+  <div class="modal-backdrop" id="cardModal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="cardModalHeading">
+      <header class="modal-head">
+        <div>
+          <span class="eyebrow">TASK CARD</span>
+          <h3 id="cardModalHeading">작업 카드</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="닫기"></button>
+      </header>
+      <div class="modal-body" id="cardModalBody">
+        <div class="form-row two">
+          <label class="field">
+            <span>담당 AI</span>
+            <select id="cmAi"></select>
+          </label>
+          <div class="field">
+            <span>상태</span>
+            <div class="segmented" id="cmStatus" role="group" aria-label="작업 상태">
+              <button type="button" data-status="todo">대기</button>
+              <button type="button" data-status="doing">진행중</button>
+              <button type="button" data-status="done">완료</button>
+            </div>
+          </div>
+        </div>
+        <label class="field">
+          <span>작업 제목</span>
+          <input id="cmTitle" type="text" maxlength="120" autocomplete="off">
+        </label>
+        <div class="form-row two">
+          <label class="field">
+            <span>우선순위</span>
+            <select id="cmPriority">
+              <option value="high">높음</option>
+              <option value="normal">보통</option>
+              <option value="low">낮음</option>
+            </select>
+          </label>
+          <div class="field">
+            <span>진행 상태 빠른 변경</span>
+            <div class="status-quick" id="cmQuickHint">카드의 상태 버튼으로도 바꿀 수 있어요</div>
+          </div>
+        </div>
+        <label class="field">
+          <span>작업 설명</span>
+          <textarea id="cmDesc" rows="3"></textarea>
+        </label>
+        <div class="field">
+          <div class="field-head">
+            <span>프롬프트 <em>AI에게 그대로 붙여넣으세요</em></span>
+            <button class="btn btn-ghost btn-small" id="cmRebuildPrompt" type="button"></button>
+          </div>
+          <textarea id="cmPrompt" rows="10" class="prompt-area" spellcheck="false"></textarea>
+          <div class="inline-actions">
+            <button class="btn btn-primary btn-small" id="cmCopyPrompt" type="button"></button>
+            <button class="btn btn-ghost btn-small" id="cmOpenAi" type="button"></button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <span>결과 붙여넣기 <em>입력하면 자동 저장돼요</em></span>
+            <div class="inline-actions tight">
+              <button class="btn btn-ghost btn-small" id="cmPasteClip" type="button"></button>
+              <button class="btn btn-soft btn-small" id="cmSaveDone" type="button"></button>
+            </div>
+          </div>
+          <textarea id="cmResult" rows="8" placeholder="AI가 답한 내용을 여기에 붙여넣으면 카드에 자동 저장되고, 전체 결과 리포트에도 바로 반영돼요."></textarea>
+          <div class="save-hint" id="cmSavedHint"></div>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn btn-danger-ghost btn-small" id="cmDelete" type="button"></button>
+        <span class="foot-spacer"></span>
+        <button class="btn btn-ghost btn-small" type="button" data-close-modal>닫기</button>
+        <button class="btn btn-primary btn-small" id="cmSaveClose" type="button">저장하고 닫기</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ───────────── AI manage modal ───────────── -->
+  <div class="modal-backdrop" id="aiModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aiModalHeading">
+      <header class="modal-head">
+        <div>
+          <span class="eyebrow">AI CREW</span>
+          <h3 id="aiModalHeading">참여 AI 관리 · 새 AI 초대</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="닫기"></button>
+      </header>
+      <div class="modal-body">
+        <div class="ai-manage-list" id="aiManageList"></div>
+
+        <div class="ai-quick">
+          <span class="mini-label">빠른 초대</span>
+          <div class="quick-chips" id="aiQuickChips"></div>
+        </div>
+
+        <form class="ai-form" id="aiForm" novalidate>
+          <div class="ai-form-head">
+            <h4 id="aiFormHeading">새 AI 추가 초대</h4>
+            <button class="btn btn-ghost btn-small" id="aiFormReset" type="button" hidden>취소</button>
+          </div>
+          <div class="form-row two">
+            <label class="field">
+              <span>이름 <em>필수</em></span>
+              <input id="aiName" type="text" maxlength="28" autocomplete="off" placeholder="예: Gemini">
+            </label>
+            <label class="field">
+              <span>역할 <em>한 줄 설명</em></span>
+              <input id="aiRole" type="text" maxlength="60" autocomplete="off" placeholder="예: 리서치 · 이미지 · 문서 요약">
+            </label>
+          </div>
+          <label class="field">
+            <span>바로가기 URL <em>선택 — 없어도 카드·프롬프트는 그대로 동작해요</em></span>
+            <input id="aiUrl" type="url" maxlength="300" autocomplete="off" placeholder="https://gemini.google.com">
+          </label>
+          <div class="form-row two">
+            <div class="field">
+              <span>테마 컬러</span>
+              <div class="color-row">
+                <div class="swatches" id="aiSwatches"></div>
+                <input type="color" id="aiColor" value="#8b5cf6" aria-label="직접 색상 선택">
+              </div>
+            </div>
+            <div class="field">
+              <span>아이콘</span>
+              <div class="icon-picker" id="aiIconPicker"></div>
+            </div>
+          </div>
+          <div class="inline-actions">
+            <button class="btn btn-primary btn-small" id="aiSaveBtn" type="submit"></button>
+            <span class="form-hint" id="aiFormHint"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── Invite modal ───────────── -->
+  <div class="modal-backdrop" id="inviteModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="inviteHeading">
+      <header class="modal-head">
+        <div>
+          <span class="eyebrow">SHARE ROOM</span>
+          <h3 id="inviteHeading">초대 링크</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="닫기"></button>
+      </header>
+      <div class="modal-body">
+        <p class="modal-lead">이 링크를 열면 지금 작업방의 <b>제목 · 목표 · 참여 AI · 작업 카드 · 상태 · 결과물</b>이 그대로 열려요. 서버 없이 링크 안에 데이터를 압축해 담았어요.</p>
+        <div class="invite-box">
+          <textarea id="inviteLink" rows="4" readonly spellcheck="false" aria-label="초대 링크"></textarea>
+          <div class="invite-meta" id="inviteMeta"></div>
+        </div>
+        <div class="inline-actions">
+          <button class="btn btn-primary" id="inviteCopyBtn" type="button"></button>
+          <button class="btn btn-soft" id="inviteShareBtn" type="button" hidden></button>
+        </div>
+        <p class="modal-note">💡 카카오톡 · 디스코드 · 문자 어디에 붙여넣어도 돼요. 링크를 받은 사람은 [작업방 열기]를 누르면 그대로 가져와요.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── Shared room import modal ───────────── -->
+  <div class="modal-backdrop" id="shareImportModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shareImportHeading">
+      <header class="modal-head">
+        <div>
+          <span class="eyebrow">INVITED ROOM</span>
+          <h3 id="shareImportHeading">공유받은 작업방이 도착했어요</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="닫기"></button>
+      </header>
+      <div class="modal-body">
+        <div class="share-preview" id="sharePreview"></div>
+        <div class="inline-actions">
+          <button class="btn btn-primary" id="shareImportBtn" type="button">이 작업방 열기</button>
+          <button class="btn btn-ghost" type="button" data-close-modal>나중에</button>
+        </div>
+        <p class="modal-note">내 프로젝트 방 목록에 추가돼요. 원래 있던 작업방은 그대로 남아요.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── Generic input modal ───────────── -->
+  <div class="modal-backdrop" id="inputModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="inputModalHeading">
+      <header class="modal-head">
+        <h3 id="inputModalHeading">입력</h3>
+        <button class="icon-btn" type="button" data-close-modal aria-label="닫기"></button>
+      </header>
+      <div class="modal-body">
+        <p class="modal-lead" id="inputModalMessage"></p>
+        <label class="field">
+          <span id="inputModalLabel"></span>
+          <input id="inputModalField" type="text" maxlength="80" autocomplete="off">
+        </label>
+      </div>
+      <footer class="modal-foot">
+        <span class="foot-spacer"></span>
+        <button class="btn btn-ghost btn-small" type="button" data-close-modal>취소</button>
+        <button class="btn btn-primary btn-small" id="inputModalConfirm" type="button">확인</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ───────────── Generic choice/confirm modal ───────────── -->
+  <div class="modal-backdrop" id="choiceModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="choiceModalHeading">
+      <header class="modal-head">
+        <h3 id="choiceModalHeading">확인</h3>
+        <button class="icon-btn" type="button" data-close-modal aria-label="닫기"></button>
+      </header>
+      <div class="modal-body">
+        <p class="modal-lead" id="choiceModalMessage"></p>
+        <div class="choice-actions" id="choiceModalActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── Install guide modal ───────────── -->
+  <div class="modal-backdrop" id="installModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="installModalHeading">
+      <header class="modal-head">
+        <div>
+          <span class="eyebrow">INSTALL APP</span>
+          <h3 id="installModalHeading">앱으로 설치하기</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="닫기"></button>
+      </header>
+      <div class="modal-body" id="installModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ───────────── Install banner ───────────── -->
+  <div class="install-banner" id="installBanner" hidden>
+    <div class="install-banner-icon" id="installBannerIcon" aria-hidden="true"></div>
+    <div class="install-banner-text">
+      <strong>AI Crew Hub를 앱으로 설치할래?</strong>
+      <span>주소창 없이 전체 화면으로 열리고, 오프라인에서도 써져요.</span>
+    </div>
+    <div class="install-banner-actions">
+      <button class="btn btn-primary btn-small" id="installBannerBtn" type="button">설치</button>
+      <button class="btn btn-ghost btn-small" id="installBannerLater" type="button">나중에</button>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <noscript>
+    <div style="padding:24px;text-align:center">AI Crew Hub는 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 켜고 새로고침해 주세요.</div>
+  </noscript>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

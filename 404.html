@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>페이지를 찾을 수 없어요 — AI Crew Hub</title>
+  <meta name="robots" content="noindex">
+  <script>
+    // AI Crew Hub는 단일 페이지 앱이에요. 어떤 경로로 들어와도 홈으로 안내하면서 #room= 초대 링크는 보존해요.
+    location.replace('/ai/' + location.search + location.hash);
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #060a13; color: #eef3fb; font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; text-align: center; padding: 24px; }
+    a { color: #22c55e; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div>
+    <h1 style="font-size:22px;letter-spacing:-.03em">AI Crew Hub로 이동 중…</h1>
+    <p style="color:#9aa7bd">자동으로 이동하지 않으면 <a href="/ai/">여기를 눌러</a> 주세요.</p>
+  </div>
+</body>
+</html>
