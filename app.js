@@ -1745,6 +1745,8 @@
       const payload = await decodeSharePayload(code);
       const preview = shareToRoom(payload);
       pendingShare = payload;
+      // 다른 모달(카드 편집 · 초대 링크 등)이 열려 있었다면 닫고 공유 작업방 모달만 띄웁니다
+      $$('.modal-backdrop').forEach(m => { if (m.id !== 'shareImportModal' && !m.hidden) closeModal('#' + m.id); });
       renderSharePreview(preview);
       openModal('#shareImportModal');
     } catch (e) {
