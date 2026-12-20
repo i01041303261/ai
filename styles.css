@@ -109,11 +109,13 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
   letter-spacing: -0.01em;
+  word-break: keep-all; /* 한글 단어가 중간에서 끊기지 않게 */
 }
 
 ::selection { background: rgba(34, 197, 94, .32); }
 
-button, input, select, textarea { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; word-break: normal; }
+input, textarea { overflow-wrap: break-word; }
 button { cursor: pointer; }
 a { color: inherit; }
 [hidden] { display: none !important; }
